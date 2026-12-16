@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<body>
+<form id="signup" action="/never">
+  <label for="first">First name</label><input id="first" name="first_name">
+  <label for="last">Last name</label><input id="last" name="lastName">
+  <label>Full name <input name="name" autocomplete="name"></label>
+  <input type="email" id="email" placeholder="you@company">
+  <input type="tel" id="phone" aria-label="Mobile number">
+  <input id="company" name="company_name" placeholder="Company name">
+  <input id="job" name="job_title">
+  <input id="username" name="username" maxlength="12">
+  <input id="website" type="url" name="site">
+  <textarea id="address" name="address"></textarea>
+  <input id="street" autocomplete="shipping address-line1">
+  <input id="line2" name="address2" placeholder="Apartment, suite">
+  <input id="city" name="city">
+  <select id="state" name="province"><option value="">Select province</option><option>Sindh</option><option>Punjab</option><option>Texas</option><option>Greater Manchester</option></select>
+  <input id="zip" name="zip" pattern="[0-9]{5}">
+  <select id="country" name="country"><option value="">Choose a country</option><option value="US">United States</option><option value="GB">United Kingdom</option><option value="PK">Pakistan</option><option value="DE">Germany</option></select>
+  <input id="age" type="number" name="age">
+  <input id="qty" type="number" min="2" max="6" step="2" name="qty">
+  <input id="rating" type="range" min="1" max="5">
+  <input id="dob" type="date" name="dob">
+  <input id="meeting" type="datetime-local">
+  <input id="start" type="time" min="10:00" max="11:00" step="1800">
+  <input id="month" type="month">
+  <input id="week" type="week">
+  <input id="color" type="color">
+  <input id="title" name="post_title" maxlength="30">
+  <input id="slug" name="slug">
+  <input id="code" name="ref" pattern="[A-Z]{3}-\d{4}">
+  <textarea id="bio" name="bio" minlength="200"></textarea>
+  <textarea id="short" name="notes" maxlength="40"></textarea>
+  <input id="misc" name="field_7">
+  <input id="pw" type="password" name="password">
+  <input id="card" name="card_number">
+  <input id="cvv" autocomplete="cc-csc">
+  <input id="otp" autocomplete="one-time-code">
+  <input id="dis" name="disabled_name" disabled>
+  <input id="ro" name="readonly_name" readonly value="keep">
+  <input id="hid" type="hidden" name="token" value="t">
+  <div style="display:none"><input id="honeypot" name="website_url"></div>
+  <input id="file" type="file">
+  <fieldset><legend>Plan</legend>
+    <input type="radio" name="plan" value="free" id="plan-free"><input type="radio" name="plan" value="pro" id="plan-pro">
+  </fieldset>
+  <input type="radio" name="size" value="s" checked><input type="radio" name="size" value="m">
+  <label><input type="checkbox" id="terms" name="terms"> I agree</label>
+  <select id="multi" multiple name="tags"><option>a</option><option>b</option><option>c</option></select>
+  <div id="editor" contenteditable="true"><p>old</p></div>
+  <button type="submit" id="submit">Sign up</button>
+  <input type="submit" id="submit2" value="Go">
+</form>
+<form id="other"><input id="other-name" name="name"></form>
+<input id="outside" name="email_address" form="signup">
+</body>
+</html>
