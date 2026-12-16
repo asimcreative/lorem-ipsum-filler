@@ -1,0 +1,43 @@
+{
+  "name": "lorem-ipsum-filler",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome extension that fills the focused field or every form field on a page with lorem ipsum placeholder text and realistic fake names, emails, phones and addresses (International and Pakistani). Never submits forms.",
+  "keywords": [
+    "chrome-extension",
+    "manifest-v3",
+    "lorem-ipsum",
+    "form-filler",
+    "placeholder-text",
+    "fake-data",
+    "test-data",
+    "pakistan"
+  ],
+  "homepage": "https://github.com/asimcreative/lorem-ipsum-filler#readme",
+  "bugs": {
+    "url": "https://github.com/asimcreative/lorem-ipsum-filler/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/asimcreative/lorem-ipsum-filler.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Muhammad Asim Saleem",
+    "url": "https://www.asimsaleem.dev"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\"",
+    "smoke": "node scripts/smoke.js",
+    "zip": "node scripts/zip.js",
+    "icons": "node scripts/build-icons.js"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0",
+    "playwright": "^1.66.0",
+    "sharp": "^0.35.6"
+  }
+}
