@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lorem Ipsum Filler options</title>
+    <link rel="stylesheet" href="../ui/base.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <img src="../icons/icon-48.png" width="40" height="40" alt="" />
+        <div>
+          <h1>Lorem Ipsum Filler</h1>
+          <p class="sub">Options are saved as you change them and sync with your browser profile.</p>
+        </div>
+      </header>
+
+      <form id="options" class="grid" novalidate>
+        <section class="card" aria-labelledby="h-data">
+          <h2 id="h-data">Fake data</h2>
+          <fieldset class="row">
+            <legend>Locale</legend>
+            <div class="segmented">
+              <label><input type="radio" name="locale" value="intl" /><span>International</span></label>
+              <label><input type="radio" name="locale" value="pk" /><span>Pakistani</span></label>
+            </div>
+          </fieldset>
+          <p class="help">International uses US and UK formats with fictional phone ranges ((555) 555-01xx and 07700 900xxx). Pakistani uses common names, 03XX mobile numbers, real cities with their province and 5-digit postal codes.</p>
+          <div class="row">
+            <label for="phoneFormat">Phone format</label>
+            <select id="phoneFormat" name="phoneFormat">
+              <option value="local">Local (0300 0000000)</option>
+              <option value="international">International (+92 300 0000000)</option>
+            </select>
+          </div>
+          <div class="row">
+            <label for="emailDomain">Email domain</label>
+            <select id="emailDomain" name="emailDomain">
+              <option value="example.com">example.com</option>
+              <option value="example.org">example.org</option>
+              <option value="example.net">example.net</option>
+            </select>
+          </div>
+          <p class="help">Only the reserved example domains are offered, so a test email can never reach a real inbox.</p>
+        </section>
+
+        <section class="card" aria-labelledby="h-text">
+          <h2 id="h-text">Placeholder text</h2>
+          <fieldset class="row">
+            <legend>Language</legend>
+            <div class="segmented">
+              <label><input type="radio" name="textLang" value="latin" /><span>Lorem ipsum</span></label>
+              <label><input type="radio" name="textLang" value="urdu" /><span>Urdu (<span lang="ur">اردو</span>)</span></label>
+            </div>
+          </fieldset>
+          <div class="row">
+            <label for="length">Length</label>
+            <select id="length" name="length">
+              <option value="short">Short: 1 paragraph, 1-2 sentences</option>
+              <option value="medium">Medium: 2 paragraphs, 3-5 sentences</option>
+              <option value="long">Long: 4 paragraphs, 5-8 sentences</option>
+              <option value="custom">Custom</option>
+            </select>
+          </div>
+          <div id="custom" class="custom" hidden>
+            <label>Words per sentence <span class="pair"><input type="number" data-custom="wordsMin" min="1" max="40" aria-label="Minimum words per sentence" /> to <input type="number" data-custom="wordsMax" min="1" max="40" aria-label="Maximum words per sentence" /></span></label>
+            <label>Sentences per paragraph <span class="pair"><input type="number" data-custom="sentencesMin" min="1" max="20" aria-label="Minimum sentences per paragraph" /> to <input type="number" data-custom="sentencesMax" min="1" max="20" aria-label="Maximum sentences per paragraph" /></span></label>
+            <label>Paragraphs in text areas <input type="number" data-custom="paragraphs" min="1" max="10" /></label>
+          </div>
+          <label class="check"><input type="checkbox" name="startWithLorem" /> Start with “Lorem ipsum dolor sit amet”</label>
+        </section>
+
+        <section class="card" aria-labelledby="h-controls">
+          <h2 id="h-controls">Form controls</h2>
+          <div class="row">
+            <label for="checkboxes">Checkboxes</label>
+            <select id="checkboxes" name="checkboxes">
+              <option value="leave">Leave as they are</option>
+              <option value="check">Tick all</option>
+              <option value="random">Tick at random</option>
+            </select>
+          </div>
+          <div class="row">
+            <label for="radios">Radio buttons</label>
+            <select id="radios" name="radios">
+              <option value="pick">Pick one when none is chosen</option>
+              <option value="leave">Leave as they are</option>
+            </select>
+          </div>
+          <label class="check"><input type="checkbox" name="selects" /> Choose an option in drop-down lists</label>
+          <label class="check"><input type="checkbox" name="skipFilled" /> Keep fields that already have a value</label>
+          <label class="check"><input type="checkbox" name="fillPasswords" /> Fill password fields with a dummy password</label>
+          <p class="help">Payment card fields, one-time codes, captchas, file inputs, hidden, disabled and read-only fields are always skipped. Forms are never submitted.</p>
+        </section>
+
+        <section class="card" aria-labelledby="h-seed">
+          <h2 id="h-seed">Repeatable data</h2>
+          <label class="check"><input type="checkbox" name="sameData" /> Same data every time</label>
+          <div class="row">
+            <label for="seed">Seed</label>
+            <input id="seed" name="seed" type="text" maxlength="64" spellcheck="false" autocomplete="off" />
+          </div>
+          <p class="help">With a fixed seed the same form gets exactly the same values on every fill: handy for screenshots, demos and bug reports.</p>
+        </section>
+
+        <section class="card wide" aria-labelledby="h-preview">
+          <div class="card-head">
+            <h2 id="h-preview">Preview</h2>
+            <button id="resample" class="btn" type="button">New sample</button>
+          </div>
+          <dl id="preview" class="preview"></dl>
+          <p id="preview-text" class="preview-text"></p>
+        </section>
+
+        <section class="card wide" aria-labelledby="h-keys">
+          <div class="card-head">
+            <h2 id="h-keys">Keyboard shortcuts</h2>
+            <button id="open-shortcuts" class="btn" type="button">Change shortcuts</button>
+          </div>
+          <ul id="shortcuts" class="shortcuts"></ul>
+          <p class="help">The right-click menu on any text field offers the same actions, plus “Fill this field” with Lorem sentence, Lorem paragraph, Name, Email, Phone and Address.</p>
+        </section>
+      </form>
+
+      <footer class="foot">
+        <button id="reset" class="btn" type="button">Reset to defaults</button>
+        <p id="status" class="saved" role="status" aria-live="polite"></p>
+        <span class="credit">Developed by <a href="https://www.asimsaleem.dev" target="_blank" rel="noopener">Asim Saleem</a></span>
+      </footer>
+    </div>
+
+    <script src="../lib/random.js"></script>
+    <script src="../lib/lorem.js"></script>
+    <script src="../lib/data.js"></script>
+    <script src="../lib/settings.js"></script>
+    <script src="../lib/generators.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
