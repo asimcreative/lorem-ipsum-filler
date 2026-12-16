@@ -35,7 +35,7 @@
       "description": "Fill the form around the focused field"
     },
     "fill-page": {
-      "suggested_key": { "default": "Alt+Shift+A" },
+      "suggested_key": { "default": "Alt+Shift+Y" },
       "description": "Fill all fields on the page"
     }
   },
