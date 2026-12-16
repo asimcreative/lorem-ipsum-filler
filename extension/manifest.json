@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Lorem Ipsum Filler",
+  "short_name": "Lorem Filler",
+  "version": "1.0.0",
+  "description": "Fill a field or a whole form with lorem ipsum and fake names, emails (example.com), phones and addresses. Never submits.",
+  "author": "Muhammad Asim Saleem",
+  "homepage_url": "https://github.com/asimcreative/lorem-ipsum-filler",
+  "minimum_chrome_version": "110",
+  "permissions": ["activeTab", "scripting", "contextMenus", "storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Lorem Ipsum Filler",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "fill-field": {
+      "suggested_key": { "default": "Alt+Shift+F" },
+      "description": "Fill the focused field (auto-detect)"
+    },
+    "fill-form": {
+      "suggested_key": { "default": "Alt+Shift+U" },
+      "description": "Fill the form around the focused field"
+    },
+    "fill-page": {
+      "suggested_key": { "default": "Alt+Shift+A" },
+      "description": "Fill all fields on the page"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}
