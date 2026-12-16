@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lorem Ipsum Filler: fill forms with placeholder text and fake data (Chrome extension)</title>
+    <meta name="description" content="Free Chrome extension that fills the focused field or a whole form with lorem ipsum and realistic fake names, emails, phones and addresses, in International or Pakistani format. Never submits forms. Try the demo form." />
+    <link rel="canonical" href="https://asimcreative.github.io/lorem-ipsum-filler/" />
+    <meta name="theme-color" content="#3b2fc9" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Lorem Ipsum Filler: placeholder text and fake form data in one click" />
+    <meta property="og:description" content="Fill a field or a whole form with lorem ipsum, fake names, example.com emails, phones and addresses. International and Pakistani modes. Never submits." />
+    <meta property="og:url" content="https://asimcreative.github.io/lorem-ipsum-filler/" />
+    <meta property="og:image" content="https://asimcreative.github.io/lorem-ipsum-filler/extension/icons/icon-128.png" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/png" sizes="32x32" href="extension/icons/icon-32.png" />
+    <style>
+      :root {
+        --accent: #4f3fe0;
+        --accent-strong: #3b2fc9;
+        --accent-ink: #fff;
+        --bg: #fbfbfe;
+        --surface: #ffffff;
+        --surface-2: #f1f0f9;
+        --border: #dddcea;
+        --text: #17162b;
+        --muted: #5d5b78;
+        --ok: #157f3b;
+        --focus: 0 0 0 3px rgba(79, 63, 224, 0.45);
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --accent: #a99fff;
+          --accent-strong: #c3bcff;
+          --accent-ink: #16132e;
+          --bg: #12111c;
+          --surface: #1b1a29;
+          --surface-2: #252336;
+          --border: #34324b;
+          --text: #ecebf7;
+          --muted: #a9a7c2;
+          --ok: #6fdc95;
+          --focus: 0 0 0 3px rgba(169, 159, 255, 0.5);
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      }
+      a { color: var(--accent); }
+      :focus-visible { outline: none; box-shadow: var(--focus); border-radius: 6px; }
+      .skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 8px 12px; z-index: 2; }
+      .skip:focus { left: 8px; }
+      .wrap { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
+      header.hero { padding: 40px 0 18px; }
+      .brand { display: flex; align-items: center; gap: 12px; }
+      .brand img { width: 48px; height: 48px; }
+      h1 { margin: 0; font-size: clamp(1.6rem, 4.6vw, 2.4rem); line-height: 1.2; }
+      .lead { max-width: 760px; font-size: 1.08rem; color: var(--muted); }
+      .cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 8px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        min-height: 42px; padding: 0 18px; border-radius: 11px;
+        border: 1px solid var(--border); background: var(--surface); color: var(--text);
+        font: inherit; font-weight: 650; text-decoration: none; cursor: pointer;
+      }
+      .btn:hover { background: var(--surface-2); }
+      .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn-primary:hover { background: var(--accent-strong); }
+      .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; padding: 0; list-style: none; margin: 22px 0; }
+      .features li { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+      .features strong { display: block; }
+      .features span { color: var(--muted); font-size: 0.94rem; }
+      h2 { font-size: 1.35rem; margin: 34px 0 10px; }
+      .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+      .controls { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; margin-bottom: 14px; }
+      .controls fieldset { border: 0; margin: 0; padding: 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+      .controls legend { float: left; font-weight: 650; margin-right: 4px; }
+      .controls label { display: inline-flex; gap: 5px; align-items: center; }
+      .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+      form.demo { display: grid; gap: 18px; }
+      form.demo fieldset { border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin: 0; min-width: 0; }
+      form.demo legend { font-weight: 700; padding: 0 6px; }
+      .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+      .field { display: grid; gap: 4px; min-width: 0; }
+      .field.full { grid-column: 1 / -1; }
+      .field > label, .field > span.lbl { font-weight: 600; font-size: 0.92rem; }
+      input, select, textarea, .editor {
+        width: 100%; min-height: 40px; padding: 8px 10px; border-radius: 9px;
+        border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit;
+      }
+      input[type='checkbox'], input[type='radio'] { width: 18px; height: 18px; min-height: 0; accent-color: var(--accent); }
+      input[type='color'] { padding: 2px; }
+      input[type='range'] { padding: 0; accent-color: var(--accent); }
+      textarea { min-height: 120px; resize: vertical; }
+      .editor { min-height: 110px; }
+      .editor p { margin: 0 0 0.7em; }
+      .inline { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+      .inline label { display: inline-flex; gap: 6px; align-items: center; font-weight: 500; }
+      .note { color: var(--muted); font-size: 0.92rem; margin: 0; }
+      .result { margin: 0; font-weight: 650; color: var(--ok); min-height: 1.5em; }
+      .table-wrap { overflow-x: auto; }
+      table { border-collapse: collapse; width: 100%; background: var(--surface); border-radius: 12px; overflow: hidden; }
+      th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+      kbd { font: 0.85em ui-monospace, Consolas, monospace; padding: 2px 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-2); white-space: nowrap; }
+      ol li, ul.plain li { margin-bottom: 6px; }
+      footer { margin: 48px 0 0; padding: 22px 0 36px; border-top: 1px solid var(--border); color: var(--muted); }
+      footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+      @media (max-width: 420px) {
+        .wrap { padding: 0 12px; }
+        .panel { padding: 12px; }
+        form.demo fieldset { padding: 10px; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the demo form</a>
+    <div class="wrap">
+      <header class="hero">
+        <div class="brand">
+          <img src="extension/icons/icon-128.png" width="48" height="48" alt="" />
+          <h1>Lorem Ipsum Filler</h1>
+        </div>
+        <p class="lead">
+          A free Chrome extension that fills the focused field, one form or every field on a page with
+          <strong>lorem ipsum placeholder text</strong> and <strong>realistic fake data</strong>: names, example.com emails,
+          phone numbers, addresses, companies, dates and numbers. Switch between International and Pakistani data,
+          or use Urdu placeholder text. It never submits a form.
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://github.com/asimcreative/lorem-ipsum-filler#install">Install the extension</a>
+          <a class="btn" href="https://github.com/asimcreative/lorem-ipsum-filler">Source on GitHub</a>
+        </div>
+        <ul class="features">
+          <li><strong>Smart field detection</strong><span>Reads type, autocomplete, name, label and placeholder to pick the right value.</span></li>
+          <li><strong>International and Pakistani</strong><span>Fictional US/UK phone ranges, or 03XX mobiles with Karachi, Lahore and Islamabad addresses.</span></li>
+          <li><strong>Never submits</strong><span>Sets values and fires input and change events. No Enter key, no button clicks.</span></li>
+          <li><strong>Right-click and shortcuts</strong><span>Fill this field, this form or the whole page from the menu or the keyboard.</span></li>
+        </ul>
+      </header>
+
+      <main id="main">
+        <h2 id="demo-title">Try it on this demo form</h2>
+        <div class="panel">
+          <div class="controls" aria-label="Demo settings">
+            <fieldset>
+              <legend>Data</legend>
+              <label><input type="radio" name="demo-locale" value="intl" checked /> International</label>
+              <label><input type="radio" name="demo-locale" value="pk" /> Pakistani</label>
+            </fieldset>
+            <fieldset>
+              <legend>Text</legend>
+              <label><input type="radio" name="demo-lang" value="latin" checked /> Lorem ipsum</label>
+              <label><input type="radio" name="demo-lang" value="urdu" /> <span lang="ur">اردو</span></label>
+            </fieldset>
+            <div class="actions">
+              <button id="demo-fill" class="btn btn-primary" type="button">Fill the demo form</button>
+              <button id="demo-clear" class="btn" type="button">Clear</button>
+            </div>
+          </div>
+          <p class="note">This button runs the same code as the extension, right in this page. With the extension installed, right-click a field or press its shortcut instead.</p>
+          <p id="demo-result" class="result" role="status" aria-live="polite"></p>
+
+          <form id="demo-form" class="demo" action="#" aria-labelledby="demo-title">
+            <fieldset>
+              <legend>Account</legend>
+              <div class="fields">
+                <div class="field"><label for="first-name">First name</label><input id="first-name" name="first_name" autocomplete="given-name" /></div>
+                <div class="field"><label for="last-name">Last name</label><input id="last-name" name="last_name" autocomplete="family-name" /></div>
+                <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" /></div>
+                <div class="field"><label for="phone">Mobile number</label><input id="phone" name="phone" type="tel" autocomplete="tel" /></div>
+                <div class="field"><label for="username">Username</label><input id="username" name="username" maxlength="20" autocomplete="username" /></div>
+                <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="new-password" /></div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Address</legend>
+              <div class="fields">
+                <div class="field full"><label for="street">Street address</label><input id="street" name="street" autocomplete="address-line1" /></div>
+                <div class="field"><label for="line2">Apartment, suite, etc.</label><input id="line2" name="address2" autocomplete="address-line2" /></div>
+                <div class="field"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" /></div>
+                <div class="field">
+                  <label for="province">State / Province</label>
+                  <select id="province" name="province" autocomplete="address-level1">
+                    <option value="">Select…</option>
+                    <option>Sindh</option>
+                    <option>Punjab</option>
+                    <option>Khyber Pakhtunkhwa</option>
+                    <option>Balochistan</option>
+                    <option>Islamabad Capital Territory</option>
+                    <option>Texas</option>
+                    <option>Colorado</option>
+                    <option>Oregon</option>
+                    <option>Ohio</option>
+                    <option>Washington</option>
+                    <option>Illinois</option>
+                    <option>Greater Manchester</option>
+                    <option>West Yorkshire</option>
+                  </select>
+                </div>
+                <div class="field"><label for="postal">Postal code</label><input id="postal" name="postal_code" autocomplete="postal-code" /></div>
+                <div class="field">
+                  <label for="country">Country</label>
+                  <select id="country" name="country" autocomplete="country">
+                    <option value="">Choose a country</option>
+                    <option value="PK">Pakistan</option>
+                    <option value="US">United States</option>
+                    <option value="GB">United Kingdom</option>
+                    <option value="AE">United Arab Emirates</option>
+                    <option value="DE">Germany</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Work</legend>
+              <div class="fields">
+                <div class="field"><label for="company">Company</label><input id="company" name="company" autocomplete="organization" /></div>
+                <div class="field"><label for="job">Job title</label><input id="job" name="job_title" autocomplete="organization-title" /></div>
+                <div class="field"><label for="website">Website</label><input id="website" name="website" type="url" /></div>
+                <div class="field"><label for="dob">Date of birth</label><input id="dob" name="dob" type="date" autocomplete="bday" /></div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Blog post</legend>
+              <div class="fields">
+                <div class="field full"><label for="post-title">Post title</label><input id="post-title" name="post_title" maxlength="70" /></div>
+                <div class="field"><label for="slug">Slug</label><input id="slug" name="slug" pattern="[a-z0-9-]+" /></div>
+                <div class="field"><label for="tags">Tags</label><input id="tags" name="tags" /></div>
+                <div class="field full"><label for="excerpt">Excerpt</label><textarea id="excerpt" name="excerpt" maxlength="160" rows="3"></textarea></div>
+                <div class="field full"><label for="content">Content</label><textarea id="content" name="content" rows="6"></textarea></div>
+                <div class="field full">
+                  <span class="lbl" id="editor-label">Rich text editor (contenteditable)</span>
+                  <div id="editor" class="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="editor-label"></div>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Booking</legend>
+              <div class="fields">
+                <div class="field"><label for="guests">Guests</label><input id="guests" name="guests" type="number" min="1" max="8" /></div>
+                <div class="field"><label for="arrival">Arrival</label><input id="arrival" name="arrival" type="datetime-local" /></div>
+                <div class="field"><label for="budget">Budget (PKR)</label><input id="budget" name="budget" type="range" min="5000" max="50000" step="5000" /></div>
+                <div class="field"><label for="theme-color">Favourite colour</label><input id="theme-color" name="color" type="color" /></div>
+                <div class="field full">
+                  <span class="lbl" id="plan-label">Plan</span>
+                  <div class="inline" role="radiogroup" aria-labelledby="plan-label">
+                    <label><input type="radio" name="plan" value="basic" /> Basic</label>
+                    <label><input type="radio" name="plan" value="pro" /> Pro</label>
+                    <label><input type="radio" name="plan" value="team" /> Team</label>
+                  </div>
+                </div>
+                <div class="field full"><label class="inline"><input type="checkbox" id="newsletter" name="newsletter" /> Send me the newsletter</label></div>
+                <div class="field full"><label for="message">Message</label><textarea id="message" name="message" rows="4"></textarea></div>
+              </div>
+            </fieldset>
+
+            <div class="actions">
+              <button id="demo-submit" class="btn btn-primary" type="submit">Submit (demo)</button>
+            </div>
+          </form>
+        </div>
+
+        <h2>Keyboard shortcuts</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Action</th><th scope="col">Default shortcut</th></tr></thead>
+            <tbody>
+              <tr><td>Fill the focused field</td><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td></tr>
+              <tr><td>Fill the form around the focused field</td><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd></td></tr>
+              <tr><td>Fill all fields on the page</td><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Change them at <kbd>chrome://extensions/shortcuts</kbd>. On macOS, Chrome shows Alt as Option.</p>
+
+        <h2>Install</h2>
+        <ol>
+          <li>Download or clone <a href="https://github.com/asimcreative/lorem-ipsum-filler">the repository</a>.</li>
+          <li>Open <kbd>chrome://extensions</kbd> and turn on <strong>Developer mode</strong>.</li>
+          <li>Click <strong>Load unpacked</strong> and choose the <code>extension</code> folder.</li>
+          <li>Pin Lorem Ipsum Filler, then right-click any text field.</li>
+        </ol>
+
+        <h2>Privacy</h2>
+        <ul class="plain">
+          <li>Runs only when you click the toolbar button, a menu item or a shortcut, and only on that tab.</li>
+          <li>Makes no network requests, has no analytics and stores nothing but your settings.</li>
+          <li>Emails always use the reserved <code>example.com</code>, <code>example.org</code> or <code>example.net</code> domains.</li>
+        </ul>
+      </main>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <span>Built by <a href="https://www.asimsaleem.dev">Asim Saleem</a></span>
+        <span><a href="https://github.com/asimcreative/lorem-ipsum-filler">GitHub repository</a> · MIT License</span>
+      </div>
+    </footer>
+
+    <script src="extension/lib/random.js"></script>
+    <script src="extension/lib/lorem.js"></script>
+    <script src="extension/lib/data.js"></script>
+    <script src="extension/lib/settings.js"></script>
+    <script src="extension/lib/generators.js"></script>
+    <script src="extension/lib/detect.js"></script>
+    <script src="extension/lib/fill.js"></script>
+    <script>
+      (function () {
+        var form = document.getElementById('demo-form');
+        var result = document.getElementById('demo-result');
+        var filler = window.LoremIpsumFiller;
+
+        function choice(name) {
+          var checked = document.querySelector('input[name="' + name + '"]:checked');
+          return checked ? checked.value : '';
+        }
+
+        document.getElementById('demo-fill').addEventListener('click', function () {
+          if (!filler || !filler.fill) return;
+          var settings = { locale: choice('demo-locale'), textLang: choice('demo-lang') };
+          // Focus a field of the demo form so "fill this form" targets it.
+          form.querySelector('input').focus({ preventScroll: true });
+          var summary = filler.fill.run(document, { scope: 'form' }, settings);
+          var reasons = [];
+          summary.items.forEach(function (item) {
+            if (item.status === 'skipped' && reasons.indexOf(item.reason) === -1) reasons.push(item.reason);
+          });
+          result.textContent =
+            'Filled ' + summary.filled + ' fields' +
+            (summary.skipped ? ', skipped ' + summary.skipped + ' (' + reasons.join(', ') + ')' : '') +
+            '. Nothing was submitted.';
+        });
+
+        document.getElementById('demo-clear').addEventListener('click', function () {
+          form.reset();
+          document.getElementById('editor').replaceChildren();
+          result.textContent = 'Form cleared.';
+        });
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          form.dataset.submitted = 'true';
+          result.textContent = 'You pressed Submit, so the form tried to submit. The demo stops it: nothing was sent.';
+        });
+      })();
+    </script>
+  </body>
+</html>
