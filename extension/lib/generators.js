@@ -289,20 +289,28 @@
   }
 
   /**
-   * Creates the context for one fill run. Everything random comes from a
-   * single generator, so a fixed seed reproduces the whole run.
+   * Creates the context for one fill run. The persona and each field draw
+   * from their own generator derived from one base seed, so with a fixed
+   * seed a field gets the same value whatever the other fields looked like
+   * (for example a radio group that was already chosen).
    */
   function create(rawSettings, options) {
     var settings = ns.settings.normalize(rawSettings);
     var now = options && typeof options.now === 'number' ? options.now : Date.now();
-    var rng = ns.random.create(settings.sameData ? settings.seed : undefined);
+    var baseSeed = settings.sameData ? 'seed:' + settings.seed : 'run:' + ns.random.create().int(0, 0x7fffffff);
+    var rng = ns.random.create(baseSeed);
     var locale = ns.data.get(settings.locale);
     var text = ns.settings.textOptions(settings);
     var persona = null;
 
     function getPersona() {
-      if (!persona) persona = makePersona(rng, locale, settings, now);
+      if (!persona) persona = makePersona(ns.random.create(baseSeed + '#persona'), locale, settings, now);
       return persona;
+    }
+
+    /** Switches to the generator for one field, identified by a stable key. */
+    function forField(key) {
+      rng = ns.random.create(baseSeed + '#' + key);
     }
 
     /** Short phrase for a generic single-line field: "Pretium lacus viverra". */
@@ -431,10 +439,13 @@
 
     return {
       settings: settings,
-      rng: rng,
+      get rng() {
+        return rng;
+      },
       locale: locale,
       text: text,
       persona: getPersona,
+      forField: forField,
       value: value
     };
   }

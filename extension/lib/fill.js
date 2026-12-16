@@ -291,7 +291,9 @@
 
     var state = { radios: [] };
     var useForced = scope === 'field' ? action.kind || 'auto' : null;
-    targets.forEach(function (el) {
+    targets.forEach(function (el, index) {
+      var isRadio = el.tagName === 'INPUT' && el.type === 'radio';
+      ctx.forField(isRadio ? 'radio:' + el.name : el.tagName + '|' + (el.id || el.getAttribute('name') || '') + '|' + index);
       if (scope !== 'field' && ctx.settings.skipFilled && hasValue(el)) {
         result.skipped++;
         result.items.push({ status: 'skipped', reason: 'already filled', label: ns.detect.fieldLabel(el) });
