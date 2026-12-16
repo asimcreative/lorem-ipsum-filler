@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lorem Ipsum Filler</title>
+    <link rel="stylesheet" href="../ui/base.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="top">
+      <img class="logo" src="../icons/icon-32.png" width="24" height="24" alt="" />
+      <h1>Lorem Ipsum Filler</h1>
+      <button id="open-options" class="icon-btn" type="button" title="Options" aria-label="Options">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
+          <circle cx="16" cy="7" r="2" />
+          <circle cx="10" cy="17" r="2" />
+        </svg>
+      </button>
+    </header>
+
+    <section class="prefs" aria-label="Quick settings">
+      <div class="pref">
+        <span class="pref-label" id="locale-label">Data</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="locale-label">
+          <label><input type="radio" name="locale" value="intl" /><span>International</span></label>
+          <label><input type="radio" name="locale" value="pk" /><span>Pakistani</span></label>
+        </div>
+      </div>
+      <div class="pref">
+        <span class="pref-label" id="length-label">Length</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="length-label">
+          <label><input type="radio" name="length" value="short" /><span>Short</span></label>
+          <label><input type="radio" name="length" value="medium" /><span>Medium</span></label>
+          <label><input type="radio" name="length" value="long" /><span>Long</span></label>
+          <label id="length-custom" hidden><input type="radio" name="length" value="custom" /><span>Custom</span></label>
+        </div>
+      </div>
+      <div class="pref">
+        <span class="pref-label" id="lang-label">Text</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="lang-label">
+          <label><input type="radio" name="textLang" value="latin" /><span>Lorem ipsum</span></label>
+          <label><input type="radio" name="textLang" value="urdu" /><span lang="ur" dir="rtl">اردو</span></label>
+        </div>
+      </div>
+    </section>
+
+    <main class="actions">
+      <button class="action primary" type="button" id="fill-page">
+        <span class="action-text">
+          <span class="action-label">Fill all fields on this page</span>
+          <span class="action-hint">Names, emails, phones, addresses and lorem text</span>
+        </span>
+        <kbd data-command="fill-page" hidden></kbd>
+      </button>
+      <button class="action" type="button" id="fill-form">
+        <span class="action-text">
+          <span class="action-label">Fill this form</span>
+          <span class="action-hint">Only the form around the focused field</span>
+        </span>
+        <kbd data-command="fill-form" hidden></kbd>
+      </button>
+      <button class="action" type="button" id="fill-field">
+        <span class="action-text">
+          <span class="action-label">Fill the focused field</span>
+          <span class="action-hint">Detects what the field expects</span>
+        </span>
+        <kbd data-command="fill-field" hidden></kbd>
+      </button>
+    </main>
+
+    <section class="insert" aria-labelledby="insert-label">
+      <p id="insert-label" class="insert-label">Insert into the focused field</p>
+      <div class="chips">
+        <button type="button" class="chip" data-kind="sentence">Sentence</button>
+        <button type="button" class="chip" data-kind="paragraph">Paragraph</button>
+        <button type="button" class="chip" data-kind="name">Name</button>
+        <button type="button" class="chip" data-kind="email">Email</button>
+        <button type="button" class="chip" data-kind="phone">Phone</button>
+        <button type="button" class="chip" data-kind="address">Address</button>
+      </div>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite">Nothing is ever submitted. You press the submit button yourself.</p>
+
+    <footer class="foot">
+      <button id="open-shortcuts" class="link-btn" type="button">Keyboard shortcuts</button>
+      <span class="credit">Developed by <a href="https://www.asimsaleem.dev" target="_blank" rel="noopener">Asim Saleem</a></span>
+    </footer>
+
+    <script src="../lib/settings.js"></script>
+    <script src="../lib/runner.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
