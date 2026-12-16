@@ -347,9 +347,12 @@
           return getPersona().gender === 'male' ? 'Mr' : 'Ms';
         case 'url':
           return getPersona().website;
-        case 'age':
-          if (field.type !== 'number' && field.type !== 'range') return String(getPersona().age);
-          return numberValue(rng, kind, field);
+        case 'age': {
+          var personaAge = getPersona().age;
+          var tooLow = field.min !== '' && field.min != null && personaAge < +field.min;
+          var tooHigh = field.max !== '' && field.max != null && personaAge > +field.max;
+          return tooLow || tooHigh ? numberValue(rng, kind, field) : String(personaAge);
+        }
         case 'quantity':
         case 'amount':
         case 'year':
