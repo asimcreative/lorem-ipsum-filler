@@ -103,7 +103,8 @@
     if (max === 0) return '';
     var cut = text.slice(0, max);
     var space = cut.lastIndexOf(' ');
-    if (text.charAt(max) !== ' ' && space > 0) cut = cut.slice(0, space);
+    // The cut is clean when the next character ends a word.
+    if (!/[\s,.;:،۔]/.test(text.charAt(max)) && space > 0) cut = cut.slice(0, space);
     cut = cut.replace(/[\s,،;:]+$/, '');
     return cut || text.slice(0, max);
   }
