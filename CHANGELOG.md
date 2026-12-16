@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
+
+## 1.0.0 - 2026-12-16
+
+First public release.
+
+### Added
+
+- Fill the focused field, the form around it or every field on the page, from the popup, the right-click menu or keyboard shortcuts (`Alt+Shift+F`, `Alt+Shift+U`, `Alt+Shift+Y`).
+- "Fill this field" submenu: Auto-detect, Lorem sentence, Lorem paragraph, Name, Email, Phone, Address.
+- Field detection from input type, `autocomplete`, `name`, `id`, placeholder, `aria-label`, `title` and label text.
+- One consistent fake person per fill: name, email, username, phone, address, company, job title, website and date of birth.
+- International data (US and UK formats, fictional 555-01xx and 07700 900xxx phone ranges) and Pakistani data (03XX mobiles, real cities with their province, 5-digit postal codes).
+- Lorem ipsum with short, medium, long and custom lengths, an optional classic opening, and an Urdu placeholder text mode.
+- Support for `maxlength`, `minlength`, `min`, `max`, `step`, simple `pattern` attributes and every date, time, number, range and colour input type.
+- Selects (matching country, province and gender to the persona), radio groups, optional checkbox ticking, `contenteditable` editors, open shadow roots and `form=""` controls.
+- Skips passwords (unless enabled), payment card fields, one-time codes, captchas, file inputs, hidden, disabled and read-only fields.
+- "Same data every time" with a seed.
+- Options page with a live preview, and a popup with quick switches. Light and dark themes follow the system.
+- Live demo page (`index.html`) with a test form that runs the same fill code.
+- Unit tests, a Playwright smoke test and a dependency-free zip script.
