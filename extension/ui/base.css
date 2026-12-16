@@ -161,6 +161,7 @@ kbd {
   font-size: 13px;
   font-weight: 600;
   color: var(--muted);
+  white-space: nowrap;
 }
 
 .segmented input:checked + span {
@@ -171,6 +172,10 @@ kbd {
 
 .segmented input:focus-visible + span {
   box-shadow: var(--focus);
+}
+
+[hidden] {
+  display: none !important;
 }
 
 .sr-only {
