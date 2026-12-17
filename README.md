@@ -2,6 +2,7 @@
 
 A Chrome extension that fills the focused field, one form or every field on a page with **lorem ipsum placeholder text** and **realistic fake data** (names, example.com emails, phone numbers, addresses, companies, dates, numbers) in International or Pakistani format. It never submits a form.
 
+[![CI](https://github.com/asimcreative/lorem-ipsum-filler/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/lorem-ipsum-filler/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Manifest V3](https://img.shields.io/badge/manifest-v3-4f3fe0.svg)](extension/manifest.json)
 [![Permissions](https://img.shields.io/badge/permissions-activeTab%20%C2%B7%20scripting%20%C2%B7%20contextMenus%20%C2%B7%20storage-6d5dfc.svg)](#permissions)
@@ -59,8 +60,8 @@ The menu works inside iframes too: the fill runs in the frame you right-clicked.
 
 | Action | Default shortcut |
 | --- | --- |
-| Fill the focused field (auto-detect) | `Alt+Shift+F` |
-| Fill the form around the focused field | `Alt+Shift+U` |
+| Fill the focused field (auto-detect) | `Alt+Shift+H` |
+| Fill the form around the focused field | `Alt+Shift+O` |
 | Fill all fields on the page | `Alt+Shift+Y` |
 
 Change them at `chrome://extensions/shortcuts` (the popup and options page have a link). On macOS, Chrome shows Alt as Option.
