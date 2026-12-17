@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## 1.0.1 - 2026-12-17
+
+### Changed
+
+- New default shortcuts: fill the focused field is now `Alt+Shift+H` (was `Alt+Shift+F`) and fill the form is now `Alt+Shift+O` (was `Alt+Shift+U`). `Alt+Shift+F` is also the default of PK Test Data Filler and `Alt+Shift+U` of Page Word Counter, and Chrome gives a suggested key to only one installed extension, so with both installed one of them had no shortcut. Fill the page stays on `Alt+Shift+Y`. Existing installs keep whatever key Chrome already assigned; change it at `chrome://extensions/shortcuts`.
+
 ## 1.0.0 - 2026-12-16
 
 First public release.

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Lorem Ipsum Filler",
   "short_name": "Lorem Filler",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Fill a field or a whole form with lorem ipsum and fake names, emails (example.com), phones and addresses. Never submits.",
   "author": "Muhammad Asim Saleem",
   "homepage_url": "https://github.com/asimcreative/lorem-ipsum-filler",
@@ -27,11 +27,11 @@
   },
   "commands": {
     "fill-field": {
-      "suggested_key": { "default": "Alt+Shift+F" },
+      "suggested_key": { "default": "Alt+Shift+H" },
       "description": "Fill the focused field (auto-detect)"
     },
     "fill-form": {
-      "suggested_key": { "default": "Alt+Shift+U" },
+      "suggested_key": { "default": "Alt+Shift+O" },
       "description": "Fill the form around the focused field"
     },
     "fill-page": {
