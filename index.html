@@ -3,17 +3,96 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Lorem Ipsum Filler: fill forms with placeholder text and fake data (Chrome extension)</title>
-    <meta name="description" content="Free Chrome extension that fills the focused field or a whole form with lorem ipsum and realistic fake names, emails, phones and addresses, in International or Pakistani format. Never submits forms. Try the demo form." />
+    <title>Lorem Ipsum Filler: Chrome Extension to Fill Forms</title>
+    <meta name="description" content="Free, open-source Chrome extension that fills a field, a form or a whole page with lorem ipsum and fake names, emails, phones and addresses. Never submits." />
     <link rel="canonical" href="https://asimcreative.github.io/lorem-ipsum-filler/" />
     <meta name="theme-color" content="#3b2fc9" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Lorem Ipsum Filler: placeholder text and fake form data in one click" />
     <meta property="og:description" content="Fill a field or a whole form with lorem ipsum, fake names, example.com emails, phones and addresses. International and Pakistani modes. Never submits." />
     <meta property="og:url" content="https://asimcreative.github.io/lorem-ipsum-filler/" />
-    <meta property="og:image" content="https://asimcreative.github.io/lorem-ipsum-filler/extension/icons/icon-128.png" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://asimcreative.github.io/lorem-ipsum-filler/docs/screenshot.png" />
+    <meta property="og:image:alt" content="The Lorem Ipsum Filler demo page with the extension popup and a test form" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" sizes="32x32" href="extension/icons/icon-32.png" />
+    <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Lorem Ipsum Filler",
+        "url": "https://asimcreative.github.io/lorem-ipsum-filler/",
+        "description": "Free, open-source Chrome extension that fills the focused field, one form or every field on a page with lorem ipsum placeholder text and realistic fake data in International or Pakistani format. It never submits a form.",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome, Microsoft Edge, Brave (Chromium 110 or newer)",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "image": "https://asimcreative.github.io/lorem-ipsum-filler/docs/screenshot.png",
+        "screenshot": "https://asimcreative.github.io/lorem-ipsum-filler/docs/popup-light.png",
+        "codeRepository": "https://github.com/asimcreative/lorem-ipsum-filler",
+        "license": "https://opensource.org/licenses/MIT",
+        "author": {
+          "@type": "Person",
+          "name": "Muhammad Asim Saleem",
+          "url": "https://www.asimsaleem.dev",
+          "sameAs": [
+            "https://github.com/asimcreative",
+            "https://www.linkedin.com/in/asimcreative"
+          ]
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Will it submit my form or place an order?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It only fills fields and fires input and change events. You press the submit button yourself."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What data does it read, and does it send anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It runs only when you click the toolbar button, a menu item or a shortcut, and only on that tab, where it reads the form fields it fills. It makes no network requests, has no analytics and stores nothing but your settings."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I install it from GitHub?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is not on the Chrome Web Store yet. Download or clone the repository, open chrome://extensions, turn on Developer mode, click Load unpacked and choose the extension folder."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the keyboard shortcuts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Alt+Shift+H fills the focused field, Alt+Shift+O fills the form around it and Alt+Shift+Y fills every field on the page. Change them at chrome://extensions/shortcuts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which browsers are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Chrome, Edge, Brave and other Chromium browsers version 110 or newer (Manifest V3). Firefox and Safari are not supported."
+            }
+          }
+        ]
+      }
+    ]
+    </script>
     <style>
       :root {
         --accent: #4f3fe0;
@@ -55,12 +134,21 @@
       :focus-visible { outline: none; box-shadow: var(--focus); border-radius: 6px; }
       .skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 8px 12px; z-index: 2; }
       .skip:focus { left: 8px; }
-      .wrap { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
-      header.hero { padding: 40px 0 18px; }
+      .wrap { padding-inline: clamp(16px, 3vw, 48px); }
+      header.hero { padding: 40px 0 18px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 48px; align-items: center; }
+      header.hero .features { grid-column: 1 / -1; }
+      .hero-shot { margin: 0; text-align: center; }
+      .hero-shot img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 14px; }
+      .hero-shot figcaption { margin-top: 6px; font-size: 0.9rem; color: var(--muted); }
+      .info { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 0 32px; }
+      .faq { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
+      .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+      .faq-item h3 { margin: 0 0 6px; font-size: 1.02rem; }
+      .faq-item p { margin: 0; color: var(--muted); }
       .brand { display: flex; align-items: center; gap: 12px; }
       .brand img { width: 48px; height: 48px; }
       h1 { margin: 0; font-size: clamp(1.6rem, 4.6vw, 2.4rem); line-height: 1.2; }
-      .lead { max-width: 760px; font-size: 1.08rem; color: var(--muted); }
+      .lead { font-size: 1.08rem; color: var(--muted); }
       .cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 8px; }
       .btn {
         display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -110,8 +198,11 @@
       ol li, ul.plain li { margin-bottom: 6px; }
       footer { margin: 48px 0 0; padding: 22px 0 36px; border-top: 1px solid var(--border); color: var(--muted); }
       footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+      @media (max-width: 760px) {
+        header.hero { grid-template-columns: minmax(0, 1fr); }
+        .info, .faq { grid-template-columns: 1fr; }
+      }
       @media (max-width: 420px) {
-        .wrap { padding: 0 12px; }
         .panel { padding: 12px; }
         form.demo fieldset { padding: 10px; }
       }
@@ -121,6 +212,7 @@
     <a class="skip" href="#main">Skip to the demo form</a>
     <div class="wrap">
       <header class="hero">
+        <div class="hero-text">
         <div class="brand">
           <img src="extension/icons/icon-128.png" width="48" height="48" alt="" />
           <h1>Lorem Ipsum Filler</h1>
@@ -135,6 +227,11 @@
           <a class="btn btn-primary" href="https://github.com/asimcreative/lorem-ipsum-filler#install">Install the extension</a>
           <a class="btn" href="https://github.com/asimcreative/lorem-ipsum-filler">Source on GitHub</a>
         </div>
+        </div>
+        <figure class="hero-shot">
+          <img src="docs/popup-light.png" width="360" height="614" alt="The Lorem Ipsum Filler popup with International or Pakistani data, length and text options and buttons to fill the page, the form or the focused field" />
+          <figcaption>The extension popup.</figcaption>
+        </figure>
         <ul class="features">
           <li><strong>Smart field detection</strong><span>Reads type, autocomplete, name, label and placeholder to pick the right value.</span></li>
           <li><strong>International and Pakistani</strong><span>Fictional US/UK phone ranges, or 03XX mobiles with Karachi, Lahore and Islamabad addresses.</span></li>
@@ -269,20 +366,24 @@
           </form>
         </div>
 
-        <h2>Keyboard shortcuts</h2>
+        <div class="info">
+        <section aria-labelledby="shortcuts-title">
+        <h2 id="shortcuts-title">Keyboard shortcuts</h2>
         <div class="table-wrap">
           <table>
             <thead><tr><th scope="col">Action</th><th scope="col">Default shortcut</th></tr></thead>
             <tbody>
-              <tr><td>Fill the focused field</td><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td></tr>
-              <tr><td>Fill the form around the focused field</td><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd></td></tr>
+              <tr><td>Fill the focused field</td><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd></td></tr>
+              <tr><td>Fill the form around the focused field</td><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd></td></tr>
               <tr><td>Fill all fields on the page</td><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd></td></tr>
             </tbody>
           </table>
         </div>
         <p class="note">Change them at <kbd>chrome://extensions/shortcuts</kbd>. On macOS, Chrome shows Alt as Option.</p>
 
-        <h2>Install</h2>
+        </section>
+        <section aria-labelledby="install-title">
+        <h2 id="install-title">Install</h2>
         <ol>
           <li>Download or clone <a href="https://github.com/asimcreative/lorem-ipsum-filler">the repository</a>.</li>
           <li>Open <kbd>chrome://extensions</kbd> and turn on <strong>Developer mode</strong>.</li>
@@ -290,12 +391,46 @@
           <li>Pin Lorem Ipsum Filler, then right-click any text field.</li>
         </ol>
 
-        <h2>Privacy</h2>
+        </section>
+        <section aria-labelledby="privacy-title">
+        <h2 id="privacy-title">Privacy</h2>
         <ul class="plain">
           <li>Runs only when you click the toolbar button, a menu item or a shortcut, and only on that tab.</li>
           <li>Makes no network requests, has no analytics and stores nothing but your settings.</li>
           <li>Emails always use the reserved <code>example.com</code>, <code>example.org</code> or <code>example.net</code> domains.</li>
         </ul>
+        </section>
+        <section aria-labelledby="about-title">
+        <h2 id="about-title">About this tool</h2>
+        <p>Lorem Ipsum Filler is a free, open-source browser extension for front-end developers, designers and QA testers, built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. It fills forms with lorem ipsum, Urdu placeholder text or realistic fake contact data so you can test layouts and validation without typing. The demo form above runs the same fill code as the extension.</p>
+        </section>
+        </div>
+
+        <section aria-labelledby="faq-title">
+        <h2 id="faq-title">FAQ</h2>
+        <div class="faq">
+          <div class="faq-item">
+            <h3>Will it submit my form or place an order?</h3>
+            <p>No. It only fills fields and fires input and change events. You press the submit button yourself.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What data does it read, and does it send anything?</h3>
+            <p>It runs only when you click the toolbar button, a menu item or a shortcut, and only on that tab, where it reads the form fields it fills. It makes no network requests, has no analytics and stores nothing but your settings.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How do I install it from GitHub?</h3>
+            <p>It is not on the Chrome Web Store yet. Download or clone the repository, open <kbd>chrome://extensions</kbd>, turn on Developer mode, click Load unpacked and choose the extension folder.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What are the keyboard shortcuts?</h3>
+            <p><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd> fills the focused field, <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> fills the form around it and <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd> fills every field on the page. Change them at <kbd>chrome://extensions/shortcuts</kbd>.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Which browsers are supported?</h3>
+            <p>Chrome, Edge, Brave and other Chromium browsers version 110 or newer (Manifest V3). Firefox and Safari are not supported.</p>
+          </div>
+        </div>
+        </section>
       </main>
     </div>
 

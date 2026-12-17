@@ -1,14 +1,16 @@
 # Lorem Ipsum Filler: fill forms with placeholder text and fake data (Chrome extension)
 
-A Chrome extension that fills the focused field, one form or every field on a page with **lorem ipsum placeholder text** and **realistic fake data** (names, example.com emails, phone numbers, addresses, companies, dates, numbers) in International or Pakistani format. It never submits a form.
+Lorem Ipsum Filler is a free, open-source Chrome extension for front-end developers, designers and QA testers that fills the focused field, one form or every field on a page with **lorem ipsum placeholder text** and **realistic fake data** (names, example.com emails, phone numbers, addresses, companies, dates, numbers) in International or Pakistani format. It never submits a form. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
-[![CI](https://github.com/asimcreative/lorem-ipsum-filler/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/lorem-ipsum-filler/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Manifest V3](https://img.shields.io/badge/manifest-v3-4f3fe0.svg)](extension/manifest.json)
-[![Permissions](https://img.shields.io/badge/permissions-activeTab%20%C2%B7%20scripting%20%C2%B7%20contextMenus%20%C2%B7%20storage-6d5dfc.svg)](#permissions)
-[![Live demo](https://img.shields.io/badge/demo-live-157f3b.svg)](https://asimcreative.github.io/lorem-ipsum-filler/)
+[![CI](https://github.com/asimcreative/lorem-ipsum-filler/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/lorem-ipsum-filler/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Manifest V3](https://img.shields.io/badge/manifest-v3-4f3fe0.svg)](extension/manifest.json) [![Permissions](https://img.shields.io/badge/permissions-activeTab%20%C2%B7%20scripting%20%C2%B7%20contextMenus%20%C2%B7%20storage-6d5dfc.svg)](#permissions) [![Live demo](https://img.shields.io/badge/demo-live-157f3b.svg)](https://asimcreative.github.io/lorem-ipsum-filler/)
 
 **Live demo:** [asimcreative.github.io/lorem-ipsum-filler](https://asimcreative.github.io/lorem-ipsum-filler/) has a realistic test form and a button that runs the same fill code right in the page, so you can see what the extension does before you install it.
+
+**Install:** `git clone https://github.com/asimcreative/lorem-ipsum-filler.git`, then load the `extension` folder unpacked ([steps below](#install)). It is not on the Chrome Web Store yet.
+
+| Popup, light theme | Popup, dark theme |
+| --- | --- |
+| ![Lorem Ipsum Filler popup with International or Pakistani data, length and text options and buttons to fill the page, the form or the focused field](docs/popup-light.png) | ![Lorem Ipsum Filler popup in dark theme](docs/popup-dark.png) |
 
 Built for front-end developers, designers, QA testers and anyone who builds or tests forms: signup and checkout pages, contact forms, CMS editors, admin panels. Instead of typing `test`, `asdf` and `a@a.com` again, right-click and pick **Fill this form**.
 
@@ -133,31 +135,56 @@ Nothing leaves your browser. The extension makes no network requests, has no ana
 
 ## FAQ
 
-**Will it submit my form or place an order?**
+### Will it submit my form or place an order?
+
 No. It only fills fields. You press the submit button yourself. See [Safety](#safety).
 
-**Can the fake phone numbers belong to real people?**
+### What data does the extension read, and does it send anything?
+
+It runs only when you click the toolbar button, a menu item or a shortcut, and only on that tab, where it reads the form fields it fills. It makes no network requests, has no analytics, loads no remote code and stores nothing but your settings.
+
+### How do I install it from GitHub?
+
+It is not on the Chrome Web Store yet. Download or clone this repository, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the `extension` folder. Full steps are in [Install](#install).
+
+### What are the keyboard shortcuts?
+
+`Alt+Shift+H` fills the focused field, `Alt+Shift+O` fills the form around it and `Alt+Shift+Y` fills every field on the page. Details are in [Keyboard shortcuts](#keyboard-shortcuts).
+
+### Which browsers are supported?
+
+Chrome, Edge, Brave and other Chromium browsers version 110 or newer (Manifest V3). Firefox and Safari are not supported.
+
+### Can the fake phone numbers belong to real people?
+
 The International numbers come from ranges reserved for fiction in the US and UK, so they are never assigned. Pakistan has no such reserved range, so Pakistani numbers use real network prefixes with random digits and could match a real number. Do not call or message them, and use them only in test environments.
 
-**Why are emails always `@example.com`?**
+### Why are emails always `@example.com`?
+
 `example.com`, `example.org` and `example.net` are reserved for documentation and testing. A confirmation email sent to them goes nowhere, so a test signup can never spam a real person.
 
-**A field got the wrong kind of value. What can I do?**
+### A field got the wrong kind of value. What can I do?
+
 Right-click it and choose the exact value under **Fill this field**. Detection relies on the field's type, `autocomplete`, name, label and placeholder; adding the right `autocomplete` token to your own forms is the most reliable fix and also helps browser autofill.
 
-**Does it work with React, Vue or Angular forms?**
+### Does it work with React, Vue or Angular forms?
+
 Yes. Values are set through the native setter and followed by `input` and `change` events, which is what these frameworks listen for. Checkboxes and radios are toggled with a click event for the same reason.
 
-**Does it fill fields inside iframes?**
+### Does it fill fields inside iframes?
+
 With the right-click menu, yes: the fill runs in the frame you clicked. Keyboard shortcuts and the popup work on the top page and on same-origin frames that contain the focused field.
 
-**Can I get the same data every time?**
+### Can I get the same data every time?
+
 Turn on **Same data every time** in the options and set a seed. The same form then gets identical values on every fill.
 
-**I need CNIC numbers, IBANs or other Pakistani KYC test data.**
+### I need CNIC numbers, IBANs or other Pakistani KYC test data.
+
 Try the sibling extension [PK Test Data Filler](https://github.com/asimcreative/pk-test-data-filler), which focuses on Pakistani identity and banking formats. Lorem Ipsum Filler focuses on placeholder text and general contact data.
 
-**Why does my shortcut not work?**
+### Why does my shortcut not work?
+
 Another extension or the browser may already use it. Open `chrome://extensions/shortcuts` and pick a different one. Chrome reserves some combinations, for example `Alt+Shift+A`, `Alt+Shift+I` and `Alt+Shift+T`.
 
 ## Limitations
