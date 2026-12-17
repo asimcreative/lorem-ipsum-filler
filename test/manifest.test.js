@@ -41,7 +41,7 @@ test('manifest metadata matches package.json and the changelog', () => {
 
 test('commands have suggested keys and the documented ones match', () => {
   const keys = Object.fromEntries(Object.entries(manifest.commands).map(([k, v]) => [k, v.suggested_key.default]));
-  assert.deepEqual(keys, { 'fill-field': 'Alt+Shift+F', 'fill-form': 'Alt+Shift+U', 'fill-page': 'Alt+Shift+Y' });
+  assert.deepEqual(keys, { 'fill-field': 'Alt+Shift+H', 'fill-form': 'Alt+Shift+O', 'fill-page': 'Alt+Shift+Y' });
   const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
   for (const key of Object.values(keys)) assert.ok(readme.includes(key), `README mentions ${key}`);
 });
