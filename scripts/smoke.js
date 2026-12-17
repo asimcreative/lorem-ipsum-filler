@@ -172,6 +172,14 @@ async function main() {
     await page.setViewportSize({ width: 1100, height: 900 });
     page.on('pageerror', (err) => console.error('page error:', err.message));
     await page.goto(base);
+    // The published demo page has no password field, so it can't be mistaken
+    // for a sign-in page. Add one here to check that password fields stay empty.
+    await page.evaluate(() => {
+      const input = document.createElement('input');
+      Object.assign(input, { id: 'password', name: 'password', type: 'password', autocomplete: 'new-password' });
+      input.setAttribute('aria-label', 'Password');
+      document.getElementById('username').closest('.fields').append(input);
+    });
     const tabId = await worker.evaluate(async (url) => {
       const tabs = await chrome.tabs.query({});
       const tab = tabs.find((t) => t.url === url);
