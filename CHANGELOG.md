@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Changed
+
+- Demo page: the sample form no longer has a password field; a note says how the extension treats password fields instead. GitHub Pages is now deployed by a workflow that publishes the repository without `test/`, so the test fixture form is no longer a live page. `npm run smoke` adds a password field to the page at run time and still checks that it stays empty.
+
 ## 1.0.1 - 2026-12-17
 
 ### Changed
