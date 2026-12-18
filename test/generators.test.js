@@ -132,6 +132,18 @@ test('dates, times, months, weeks and colours use the input formats and limits',
   assert.ok(age >= 18 && age <= 66, birth);
 });
 
+test('datetime-local respects the time part of min and max, and time respects an early max', () => {
+  const ctx = generators.create({ sameData: true, seed: 'dt' }, { now: NOW });
+  for (let i = 0; i < 50; i++) {
+    const sameDay = ctx.value('datetime-local', { min: '2027-03-10T13:30', max: '2027-03-10T14:30' });
+    assert.ok(sameDay >= '2027-03-10T13:30' && sameDay <= '2027-03-10T14:30', sameDay);
+    const evening = ctx.value('datetime-local', { min: '2027-03-10T19:00', max: '2027-03-11T07:00' });
+    assert.ok(evening >= '2027-03-10T19:00' && evening <= '2027-03-11T07:00', evening);
+    const early = ctx.value('time', { max: '08:00' });
+    assert.ok(early <= '08:00', early);
+  }
+});
+
 test('ISO week numbers', () => {
   assert.equal(generators.isoWeek(Date.UTC(2026, 0, 1)), '2026-W01');
   assert.equal(generators.isoWeek(Date.UTC(2024, 11, 30)), '2025-W01');
