@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file. The format foll
 
 ## Unreleased
 
+### Fixed
+
+- Date and time fields: `datetime-local` now respects the time part of `min` and `max` (before, only the date was kept in range, so `min="2027-03-10T13:30" max="2027-03-10T14:30"` could get 09:15 and the field was invalid). A `time` field with only an early `max` (such as `08:00`) no longer gets a value after it.
+
 ### Changed
 
 - Demo page: the sample form no longer has a password field; a note says how the extension treats password fields instead. GitHub Pages is now deployed by a workflow that publishes the repository without `test/`, so the test fixture form is no longer a live page. `npm run smoke` adds a password field to the page at run time and still checks that it stays empty.

@@ -280,7 +280,8 @@
   function timeValue(rng, field) {
     var min = parseTime(field.min);
     var max = parseTime(field.max);
-    if (isNaN(min)) min = 9 * 60;
+    // Default to office hours, but never start after an early max.
+    if (isNaN(min)) min = isNaN(max) ? 9 * 60 : Math.min(9 * 60, max);
     if (isNaN(max) || max < min) max = Math.max(min, 17 * 60 + 45);
     var stepMin = field.step && +field.step >= 60 ? Math.round(+field.step / 60) : 15;
     var slots = Math.floor((max - min) / stepMin);
@@ -368,8 +369,16 @@
           return numberValue(rng, kind, field);
         case 'date':
           return dateValue(rng, field, now, null);
-        case 'datetime-local':
-          return dateValue(rng, field, now, null) + 'T' + timeValue(rng, {});
+        case 'datetime-local': {
+          // On the first or last allowed day, the time must respect the
+          // time part of min or max as well.
+          var day = dateValue(rng, field, now, null);
+          var timeLimits = {
+            min: String(field.min || '').slice(0, 10) === day ? String(field.min).slice(11, 16) : '',
+            max: String(field.max || '').slice(0, 10) === day ? String(field.max).slice(11, 16) : ''
+          };
+          return day + 'T' + timeValue(rng, timeLimits);
+        }
         case 'month': {
           var mf = { min: isNaN(parseMonth(field.min)) ? '' : isoDate(parseMonth(field.min)), max: isNaN(parseMonth(field.max)) ? '' : isoDate(parseMonth(field.max)) };
           return dateValue(rng, mf, now, null).slice(0, 7);
