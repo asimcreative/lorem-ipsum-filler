@@ -20,7 +20,9 @@
   'use strict';
 
   var FIELD_SELECTOR = 'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
-  var PLACEHOLDER_OPTION = /^\s*(-+|select|choose|pick|please|none|—|any)\b/i;
+  // "Select", "-- Select city --", "[Choose]", "(none)" or only dashes. Leading
+  // punctuation alone is not enough: "— Phones" is a real child category.
+  var PLACEHOLDER_OPTION = /^[^\p{L}\p{N}]*((select|choose|pick|please|none|any)\b|$)/iu;
   var LOREM_KINDS = ['paragraphs', 'paragraph', 'sentence', 'text', 'title', 'search', 'tags'];
 
   /** Form controls in document order, including open shadow roots. */
@@ -119,7 +121,8 @@
   function usableOptions(select) {
     var list = Array.prototype.filter.call(select.options, function (o) {
       if (o.disabled || (o.parentElement && o.parentElement.disabled)) return false;
-      if (o.value === '' || PLACEHOLDER_OPTION.test(optionText(o))) return false;
+      var text = optionText(o);
+      if (o.value === '' || (text && PLACEHOLDER_OPTION.test(text))) return false;
       return true;
     });
     return list;

@@ -157,6 +157,8 @@ test('fill form only touches the focused field\'s form and its form="" controls'
 
 test('fill form works when a field of the form is named "id"', () => {
   const { doc, $ } = setup('<form id="edit"><input type="hidden" name="id" value="7"><input id="city" name="city"></form><input id="out" name="email" form="edit">');
+  // Browsers return the field named "id" for form.id; jsdom does not, so imitate it.
+  Object.defineProperty(doc.forms[0], 'id', { value: doc.querySelector('[name=id]') });
   $('city').focus();
   const result = fill.run(doc, { scope: 'form' }, PK, { now: NOW });
   assert.notEqual($('city').value, '');
@@ -186,6 +188,26 @@ test('selects skip placeholders and disabled options', () => {
     fill.run(doc, { scope: 'page' }, {}, { now: NOW });
     assert.equal($('s').value, 'x');
   }
+});
+
+test('placeholder options with a value and leading punctuation are never chosen', () => {
+  for (const text of ['-- Select city --', '- Choose -', '---', '—', '[Select]', '(none)', '… please select']) {
+    const { doc, $ } = setup(`<select id="s"><option value="0">${text}</option><option value="x">Karachi</option></select>`);
+    for (let i = 0; i < 6; i++) {
+      fill.run(doc, { scope: 'page' }, {}, { now: NOW });
+      assert.equal($('s').value, 'x', text);
+    }
+  }
+});
+
+test('indented child options such as "--Phones" are real choices', () => {
+  const { doc, $ } = setup('<select id="s"><option value="0">Select</option><option value="1">--Phones</option><option value="2">— موبائل</option></select>');
+  const chosen = new Set();
+  for (let i = 0; i < 40; i++) {
+    fill.run(doc, { scope: 'page' }, {}, { now: NOW });
+    chosen.add($('s').value);
+  }
+  assert.deepEqual([...chosen].sort(), ['1', '2']);
 });
 
 test('fields inside open shadow roots and focused inside a shadow root', () => {
