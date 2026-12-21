@@ -1,6 +1,6 @@
 {
   "name": "lorem-ipsum-filler",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Chrome extension that fills the focused field or every form field on a page with lorem ipsum placeholder text and realistic fake names, emails, phones and addresses (International and Pakistani). Never submits forms.",
   "keywords": [

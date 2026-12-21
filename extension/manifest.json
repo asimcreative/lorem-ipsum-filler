@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Lorem Ipsum Filler",
   "short_name": "Lorem Filler",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Fill a field or a whole form with lorem ipsum and fake names, emails (example.com), phones and addresses. Never submits.",
   "author": "Muhammad Asim Saleem",
   "homepage_url": "https://github.com/asimcreative/lorem-ipsum-filler",
