@@ -275,9 +275,11 @@
       }
       if (form) {
         targets = collect(form);
-        if (form.id) {
+        // Not form.id: a field named "id" would be returned instead of the id.
+        var formId = form.getAttribute('id');
+        if (formId) {
           // Controls outside the form element that point to it with form="id".
-          Array.prototype.forEach.call(doc.querySelectorAll('[form="' + form.id.replace(/"/g, '\\"') + '"]'), function (el) {
+          Array.prototype.forEach.call(doc.querySelectorAll('[form="' + formId.replace(/"/g, '\\"') + '"]'), function (el) {
             if (targets.indexOf(el) === -1) targets.push(el);
           });
         }
