@@ -7,6 +7,7 @@ All notable changes to this project are documented in this file. The format foll
 ### Fixed
 
 - Date and time fields: `datetime-local` now respects the time part of `min` and `max` (before, only the date was kept in range, so `min="2027-03-10T13:30" max="2027-03-10T14:30"` could get 09:15 and the field was invalid). A `time` field with only an early `max` (such as `08:00`) no longer gets a value after it.
+- Filling a form stopped with an error, and filled nothing, when the form had a field named `id`, such as the hidden `<input name="id">` of most edit forms.
 
 ### Changed
 

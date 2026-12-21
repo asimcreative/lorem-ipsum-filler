@@ -155,6 +155,16 @@ test('fill form only touches the focused field\'s form and its form="" controls'
   assert.equal($('other-name').value, '', 'second form untouched');
 });
 
+test('fill form works when a field of the form is named "id"', () => {
+  const { doc, $ } = setup('<form id="edit"><input type="hidden" name="id" value="7"><input id="city" name="city"></form><input id="out" name="email" form="edit">');
+  $('city').focus();
+  const result = fill.run(doc, { scope: 'form' }, PK, { now: NOW });
+  assert.notEqual($('city').value, '');
+  assert.match($('out').value, /@example\.com$/, 'form="edit" controls are still found');
+  assert.equal(doc.querySelector('[name=id]').value, '7');
+  assert.equal(result.scope, 'form');
+});
+
 test('fill form without a focused field falls back to the page when there are several forms', () => {
   const { doc, $ } = setup();
   const r = fill.run(doc, { scope: 'form' }, PK, { now: NOW });
