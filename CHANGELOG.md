@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- Number fields with a low `max` and no `min` could get a negative value: a price with `max="100"` got numbers down to -49,400, and a quantity with `max="1"` down to -8.
+
 ## 1.0.2 - 2026-12-21
 
 ### Fixed

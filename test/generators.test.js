@@ -106,6 +106,26 @@ test('numbers respect min, max and step', () => {
   assert.ok(qty >= 1 && qty <= 10);
 });
 
+test('a low max without a min never produces a negative number', () => {
+  const cases = [
+    ['amount', { max: '100' }, 100],
+    ['age', { max: '17' }, 17],
+    ['quantity', { max: '1' }, 1],
+    ['number', { max: '1' }, 1],
+    ['quantity', { max: '3', step: '5' }, 3],
+    ['amount', { max: '0.5', step: '0.1' }, 0.5]
+  ];
+  for (let i = 0; i < 40; i++) {
+    const ctx = generators.create({ sameData: true, seed: `low${i}` }, { now: NOW });
+    for (const [kind, limits, max] of cases) {
+      const v = Number(ctx.value(kind, { type: 'number', ...limits }));
+      assert.ok(v >= 0 && v <= max, `${kind} ${JSON.stringify(limits)} gave ${v}`);
+    }
+    const below = Number(ctx.value('number', { type: 'number', max: '-5' }));
+    assert.ok(below <= -5, `negative max gave ${below}`);
+  }
+});
+
 test('age follows the persona and stays inside min/max', () => {
   const ctx = generators.create({ sameData: true, seed: 'age' }, { now: NOW });
   assert.equal(ctx.value('age', { type: 'number' }), String(ctx.persona().age));
