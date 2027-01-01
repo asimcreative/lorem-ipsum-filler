@@ -251,7 +251,14 @@
     var min = hasMin ? +field.min : range[0];
     var max = hasMax ? +field.max : range[1];
     if (hasMin && !hasMax && min >= range[1]) max = min + (range[1] - range[0]);
-    if (hasMax && !hasMin && max <= range[0]) min = max - (range[1] - range[0]);
+    if (hasMax && !hasMin && max <= range[0]) {
+      min = max - (range[1] - range[0]);
+      // A price or quantity with a low max must not turn negative.
+      if (min < 0 && max >= 0) {
+        var unit = +field.step > 0 ? +field.step : 1;
+        min = unit <= max ? unit : 0;
+      }
+    }
     if (field.type === 'range') {
       if (!hasMin) min = 0;
       if (!hasMax) max = 100;
